@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Marius Darras – Game Developer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+  :root {
+    --bg:      #080D08;
+    --panel:   #0C1410;
+    --border:  #163025;
+    --accent:  #00FF88;
+    --acc2:    #00CC66;
+    --dim:     #1A3D28;
+    --text:    #C8E6C9;
+    --tdim:    #4A7A5A;
+    --white:   #E8F5E9;
+    --yellow:  #FFD600;
+    --mono:    'Share Tech Mono', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page { size: A4; margin: 0; }
+
+  html { background: #111; }
+
+  body {
+    font-family: var(--mono);
+    background: var(--bg);
+    color: var(--text);
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 0.5px solid var(--border);
+    padding: 11px 13px;
+    position: relative;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    border-top: 1.5px solid var(--accent);
+    border-left: 1.5px solid var(--accent);
+  }
+  .panel::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-bottom: 1.5px solid var(--accent);
+    border-right: 1.5px solid var(--accent);
+  }
+  .panel-accent {
+    border-color: var(--accent);
+  }
+
+  .slabel {
+    font-size: 7.8px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .slabel::after {
+    content: '';
+    flex: 1;
+    height: 0.3px;
+    background: var(--dim);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 7px;
+    color: var(--accent);
+    background: var(--dim);
+    border: 0.4px solid var(--acc2);
+    padding: 2px 5px;
+    margin: 1px 2px 1px 0;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .tag.yellow { color: var(--yellow); border-color: var(--yellow); }
+  .tag.acc2   { color: var(--acc2);   border-color: var(--acc2); }
+
+  .skill { margin-bottom: 8px; }
+  .skill-label {
+    font-size: 8.3px;
+    color: var(--text);
+    margin-bottom: 3px;
+    display: block;
+  }
+  .bar-bg {
+    height: 5px;
+    background: var(--dim);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    position: absolute;
+    top: 0; left: 0;
+  }
+
+  #header {
+    border-color: var(--accent);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  #header .left .meta {
+    font-size: 7px;
+    color: var(--tdim);
+    margin-bottom: 4px;
+  }
+  #header .name {
+    font-family: 'VT323', var(--mono);
+    font-size: 44px;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  #header .subtitle-bar {
+    background: var(--dim);
+    font-size: 8.4px;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 2px 4px;
+    margin: 4px 0;
+    letter-spacing: 0.06em;
+  }
+  #header .profil {
+    font-size: 8.4px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  #header .right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 2px;
+    gap: 3px;
+  }
+  #header .statut-label {
+    font-size: 7px;
+    color: var(--tdim);
+    margin-bottom: 2px;
+  }
+  .dot-line {
+    font-size: 7.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+  .dot-line .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .dot-line .dot.yellow { background: var(--yellow); }
+
+  #row1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .hobby-line {
+    font-size: 8.2px;
+    color: var(--tdim);
+    margin-bottom: 4px;
+  }
+
+  .mission { margin-bottom: 11px; }
+  .mission-title {
+    font-size: 8.8px;
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .mission-sub {
+    font-size: 7.8px;
+    color: #6FA882;
+    margin-bottom: 3px;
+  }
+  .mission-bullet {
+    font-size: 7.8px;
+    color: #5A9A72;
+    margin-bottom: 2px;
+    padding-left: 4px;
+  }
+  .formation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .formation-label {
+    font-size: 8.2px;
+    color: var(--white);
+    font-weight: bold;
+  }
+  .formation-date {
+    font-size: 8.2px;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-left: 6px;
+  }
+
+  #projects {
+    border-color: var(--accent);
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .proj-card {
+    background: #0A120C;
+    border: 0.5px solid var(--accent);
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+  }
+  .proj-card.acc2  { border-color: var(--acc2); }
+  .proj-card.yellow{ border-color: var(--yellow); }
+  .proj-date {
+    font-size: 6.6px;
+    color: var(--accent);
+    margin-bottom: 3px;
+    letter-spacing: 0.04em;
+  }
+  .proj-card.acc2  .proj-date { color: var(--acc2); }
+  .proj-card.yellow .proj-date{ color: var(--yellow); }
+  .proj-title {
+    font-size: 8.7px;
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: 4px;
+    border-bottom: 0.3px solid var(--dim);
+    padding-bottom: 3px;
+  }
+  .proj-bullets {
+    flex: 1;
+    list-style: none;
+  }
+  .proj-bullets li {
+    font-size: 8.1px;
+    color: #5A9A72;
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .proj-bullets li::before { content: '▸ '; }
+  .proj-tags {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .avail-banner {
+    background: var(--dim);
+    border: 0.4px solid var(--accent);
+    padding: 6px 8px;
+    font-size: 8.5px;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 20px;
+    margin-bottom: 10px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .contact-label {
+    font-size: 9.4px;
+    color: var(--accent);
+    font-weight: bold;
+    min-width: 58px;
+  }
+  .contact-val {
+    font-size: 9.4px;
+    color: var(--text);
+  }
+  .note-block {
+    background: var(--dim);
+    border: 0.4px solid var(--accent);
+    padding: 5px 7px;
+    margin-top: 4px;
+  }
+  .note-title {
+    font-size: 7.5px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .note-text {
+    font-size: 8.1px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  #footer {
+    text-align: center;
+    font-size: 7px;
+    color: var(--tdim);
+    padding: 4px 0 0;
+    border-top: 0.3px solid var(--dim);
+    margin-top: auto;
+  }
+
+  .edit-guide {
+    display: block;
+    background: #0a1f0a;
+    border: 1px dashed #2a5a2a;
+    color: #4a9a4a;
+    font-family: monospace;
+    font-size: 11px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  @media print {
+    html,
+    body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html { background: var(--bg); }
+    body { overflow: hidden; }
+    .edit-guide { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+
+<div id="header" class="panel panel-accent">
+  <div class="left">
+    <div class="meta">// DOSSIER AGENT</div>
+    <div class="name">MARIUS<br>DARRAS</div>
+    <div class="subtitle-bar">DÉVELOPPEUR &nbsp;·&nbsp; GAME DEV &nbsp;·&nbsp; ESGI LILLE &nbsp;·&nbsp; 2026</div>
+    <div class="profil">
+        Passionné d'informatique et motivé à approfondir mes connaissances, je souhaiterais intégrer votre entreprise afin de développer mes compétences en programmation, gestion de projets informatiques et technologies innovantes. Curieux et investi, je suis déterminé à tirer le meilleur parti de ma formation pour atteindre mes objectifs professionnels.
+    </div>
+  </div>
+  <div class="right">
+    <div class="statut-label">STATUT SYSTÈME</div>
+    <div class="dot-line"><span>DISPONIBLE SEP 2026</span><span class="dot"></span></div>
+    <div class="dot-line"><span>EN MISSION · ALTERNANCE</span><span class="dot yellow"></span></div>
+  </div>
+</div>
+
+<div id="row1">
+
+  <div class="panel">
+    <div class="slabel">// COMPÉTENCES TECHNIQUES</div>
+
+    <div class="skill">
+      <span class="skill-label">C / C++ / JAVA</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">HTML / CSS / JS / PHP</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">PYTHON</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">GDScript / GODOT</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">UNITY / C#</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">GIT / GITHUB</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
+    </div>
+
+    <div class="slabel" style="margin-top:8px">// OUTILS &amp; MOTEURS</div>
+    <div>
+      <span class="tag">VS CODE</span>
+      <span class="tag">OFFICE 365</span>
+      <span class="tag">UNITY</span>
+      <span class="tag">GODOT</span>
+      <span class="tag">GIT</span>
+      <span class="tag">VBA</span>
+      <span class="tag">BLENDER *</span>
+    </div>
+    <div style="font-size:6px; color:var(--tdim); margin-top:4px">* EN COURS D'APPRENTISSAGE</div>
+
+    <div class="slabel" style="margin-top:8px">// LANGUES</div>
+    <div class="skill">
+      <span class="skill-label">FRANÇAIS</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="skill">
+      <span class="skill-label">ANGLAIS</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div>
+    </div>
+
+
+    <div class="slabel" style="margin-top:8px">// LOISIRS &amp; INTÉRÊTS</div>
+    <div class="hobby-line">▸ Jeux vidéo (RPG open-world, gacha, MOBA)</div>
+    <div class="hobby-line">▸ Modélisation 3D (Blender)</div>
+    <div class="hobby-line">▸ Vélo</div>
+    <div class="hobby-line">▸ Cuisine</div>
+  </div>
+
+  <div class="panel">
+    <div class="slabel">// MISSIONS ACTIVES</div>
+
+    <div class="mission">
+      <div class="mission-title">ALTERNANCE · CENTRE HOSPITALIER</div>
+      <div class="mission-sub">Saint-Quentin · 2023 → 2026</div>
+      <div class="mission-bullet">▸ Développement formulaires/requêtes ORBIS (DPI)</div>
+      <div class="mission-bullet">▸ Statistiques Excel/VBA pour le service info</div>
+      <div class="mission-bullet">▸ Maintenance et amélioration du site intranet</div>
+      <div style="margin-top:3px">
+        <span class="tag">ORBIS</span><span class="tag">VBA</span><span class="tag">PHP</span><span class="tag">JS</span><span class="tag">CSS</span>
+      </div>
+    </div>
+
+    <div class="mission">
+      <div class="mission-title">STAGE · LYCÉE CONDORCET</div>
+      <div class="mission-sub">Saint-Quentin · 2020</div>
+      <div class="mission-bullet">▸ Découverte du réseau intranet</div>
+      <div class="mission-bullet">▸ Changement de matériel informatique</div>
+      <div style="margin-top:3px">
+        <span class="tag">RÉSEAU</span><span class="tag">HARDWARE</span>
+      </div>
+    </div>
+
+    <div class="mission">
+      <div class="mission-title">STAGE · L'ORÉAL PARIS</div>
+      <div class="mission-sub">Levallois-Perret · 2019</div>
+      <div class="mission-bullet">▸ Découverte des métiers (informatique, marketing)</div>
+      <div class="mission-bullet">▸ Aide comptabilité — 50 dossiers clients</div>
+      <div style="margin-top:3px">
+        <span class="tag">COMPTA</span><span class="tag">MARKETING</span>
+      </div>
+    </div>
+
+    <div class="slabel" style="margin-top:8px">// FORMATION</div>
+
+    <div class="formation-row">
+      <span class="formation-label">ESGI LILLE – Bachelor Informatique</span>
+      <span class="formation-date">2023→2026</span>
+    </div>
+    <div class="formation-row">
+      <span class="formation-label">BAC STI2D – Lycée Condorcet</span>
+      <span class="formation-date">2022→2023</span>
+    </div>
+    <div class="formation-row">
+      <span class="formation-label">LANGUES : Anglais LV1, Allemand LV2</span>
+      <span class="formation-date"></span>
+    </div>
+  </div>
+
+</div>
+
+<div id="projects" class="panel panel-accent">
+  <div class="slabel">// PROJETS · LOG D'ACTIVITÉ</div>
+
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-date">2025 · EN COURS</div>
+      <div class="proj-title">JEU DUSK</div>
+      <ul class="proj-bullets">
+        <li>Top-down 2D en C#</li>
+        <li>Cycle jour/nuit</li>
+        <li>IA ennemis + spawn zones</li>
+        <li>Forêt procédurale</li>
+        <li>Combat temps réel</li>
+        <li>Structures : List, Dict, HashSet</li>
+        <li>Récursivité</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">GODOT</span>
+        <span class="tag">C#</span>
+        <span class="tag">GITHUB</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-date">2025 · EN COURS</div>
+      <div class="proj-title">RECONNAISSANCE IA</div>
+      <ul class="proj-bullets">
+        <li>Identification audio</li>
+        <li>Machine learning</li>
+        <li>Extraits musicaux</li>
+        <li>Traitement de signal</li>
+        <li>Travail en équipe</li>
+        <li>Modèle entraîné</li>
+        <li>Tests de précision</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag">IA</span>
+        <span class="tag">ML</span>
+        <span class="tag">PYTHON</span>
+      </div>
+    </div>
+
+    <div class="proj-card acc2">
+      <div class="proj-date">2024 · TERMINÉ</div>
+      <div class="proj-title">CODE THE FACTORY</div>
+      <ul class="proj-bullets">
+        <li>Mini-jeu Unity</li>
+        <li>QCM Python interactif</li>
+        <li>Simulation d'usine</li>
+        <li>Gestion de groupe</li>
+        <li>Game design &amp; UI</li>
+        <li>Scènes Unity modulaires</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag acc2">UNITY</span>
+        <span class="tag acc2">C#</span>
+        <span class="tag acc2">PYTHON</span>
+      </div>
+    </div>
+
+    <!-- Projet 4 : OLYMPIADE -->
+    <div class="proj-card yellow">
+      <div class="proj-date">2022 · PRIX</div>
+      <div class="proj-title">OLYMPIADE INGÉNIERIE</div>
+      <ul class="proj-bullets">
+        <li>Projet d'équipe</li>
+        <li>Conception technique</li>
+        <li>Présentation jury</li>
+        <li>Demi-finale IUT Compiègne</li>
+        <li>→ Finale nationale</li>
+      </ul>
+      <div class="proj-tags">
+        <span class="tag yellow">ÉQUIPE</span>
+        <span class="tag yellow">FINALISTE</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="panel">
+  <div class="slabel">// CONTACT · CANAL DE COMMUNICATION</div>
+
+  <div class="avail-banner">
+    ▸ &nbsp; RECHERCHE POST GAME DEV &nbsp;·&nbsp; DISPONIBLE SEP 2026
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-row">
+        <span class="contact-label">EMAIL</span>
+        <span class="contact-val">darrasmarius34@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">MOBILE</span>
+        <span class="contact-val">07 69 33 46 43</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">LIEU</span>
+        <span class="contact-val">Lille, France</span>
+      </div>
+    </div>
+    <div>
+      <div class="contact-row">
+        <span class="contact-label">LINKEDIN</span>
+        <span class="contact-val">linkedin.com/in/marius-darras</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">GITHUB</span>
+        <span class="contact-val">github.com/M-darius</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-block">
+    <div class="note-title">// NOTE PERSONNELLE</div>
+    <div class="note-text">
+      Passionné de game dev depuis l'enfance, je travaille activement sur mon jeu <strong style="color:var(--accent)">Dusk</strong> (Godot/C#) et j'apprends Blender pour la modélisation 3D. Je cherche une opportunité dans le secteur du jeu vidéo pour septembre 2026.
+    </div>
+  </div>
+</div>
+
+<div id="footer">
+  ■ &nbsp;·&nbsp; MARIUS DARRAS &nbsp;·&nbsp; ■
+</div>
+
+</body>
+</html>
