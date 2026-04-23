@@ -1,25 +1,25 @@
-# CV – Marius Darras | Game Developer
+# CV - Marius Darras | Game Developer
 
-CV interactif en ligne de **Marius Darras**, étudiant en développement de jeux vidéo.
+CV interactif en ligne de **Marius Darras**, etudiant en developpement de jeux video.
 
-## 🔗 Voir le CV
+## Voir le CV
 
-👉 [Ouvrir le CV](./CV_Marius_Darras.html)
+[Ouvrir le CV](./CV_Marius_Darras.html)
 
-> Si GitHub Pages est activé : `https://M-darius.github.io/cv/CV_Marius_Darras.html`
+> Si GitHub Pages est active : `https://M-darius.github.io/portfolio-cv/CV_Marius_Darras.html`
 
-## 🛠️ Compétences principales
+## Competences principales
 
-- Unity / C# · C / C++ / Java · Python
+- Unity / C#
+- C / C++ / Java
+- Python
 - Git / GitHub
-- Développement de jeux vidéo
+- Developpement de jeux video
 
-## 📬 Contact
+## Contact
 
 - **Email** : darrasmarius34@gmail.com
 - **LinkedIn** : [linkedin.com/in/marius-darras](https://linkedin.com/in/marius-darras)
 - **GitHub** : [github.com/M-darius](https://github.com/M-darius)
 
----
-
-*CV généré en HTML — optimisé pour impression et affichage web.*
+CV genere en HTML pour affichage web et impression.
