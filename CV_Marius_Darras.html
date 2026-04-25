@@ -98,23 +98,68 @@
   .tag.yellow { color: var(--yellow); border-color: var(--yellow); }
   .tag.acc2   { color: var(--acc2);   border-color: var(--acc2); }
 
-  .skill { margin-bottom: 8px; }
+  .skill { margin-bottom: 9px; }
+  .skill-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
   .skill-label {
     font-size: 8.3px;
     color: var(--text);
-    margin-bottom: 3px;
     display: block;
   }
+  .skill-xp {
+    font-size: 7.5px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  /* RPG XP Bar */
   .bar-bg {
-    height: 5px;
+    height: 8px;
     background: var(--dim);
     position: relative;
+    border: 0.5px solid var(--border);
+    overflow: visible;
   }
   .bar-fill {
     height: 100%;
-    background: var(--accent);
     position: absolute;
     top: 0; left: 0;
+    background: linear-gradient(90deg, var(--acc2) 0%, var(--accent) 60%, #afffcc 100%);
+    box-shadow: 0 0 6px var(--accent), 0 0 12px rgba(0,255,136,0.3);
+    animation: xp-pulse 2.5s ease-in-out infinite;
+  }
+  /* segments style RPG */
+  .bar-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 9px,
+      rgba(0,0,0,0.35) 9px,
+      rgba(0,0,0,0.35) 10px
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* triangle tip à la fin de la barre */
+  .bar-fill::after {
+    content: '';
+    position: absolute;
+    right: -4px; top: 0;
+    width: 0; height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 4px solid var(--accent);
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+  @keyframes xp-pulse {
+    0%, 100% { box-shadow: 0 0 5px var(--accent), 0 0 10px rgba(0,255,136,0.25); }
+    50%       { box-shadow: 0 0 9px var(--accent), 0 0 18px rgba(0,255,136,0.5); }
   }
 
   #header {
@@ -382,34 +427,40 @@
     <div class="dot-line"><span>EN MISSION · ALTERNANCE</span><span class="dot yellow"></span></div>
   </div>
 </div>
-
+  <div class="avail-banner">
+    ▸ &nbsp; RECHERCHE POST GAME DEV &nbsp;·&nbsp; DISPONIBLE SEP 2026
+  </div>
 <div id="row1">
 
   <div class="panel">
     <div class="slabel">// COMPÉTENCES TECHNIQUES</div>
 
     <div class="skill">
-      <span class="skill-label">C / C++ / JAVA</span>
-      <div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div>
+      <div class="skill-label-row"><span class="skill-label">C / C++ / JAVA</span><span class="skill-xp">450 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:45%"></div></div>
     </div>
     <div class="skill">
-      <span class="skill-label">HTML / CSS / JS / PHP</span>
-      <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="skill-label">PYTHON</span>
-      <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="skill-label">GDScript / GODOT</span>
-      <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
-    </div>
-    <div class="skill">
-      <span class="skill-label">UNITY / C#</span>
+      <div class="skill-label-row"><span class="skill-label">HTML / CSS / JS / PHP</span><span class="skill-xp">650 XP</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div>
     </div>
     <div class="skill">
-      <span class="skill-label">GIT / GITHUB</span>
+      <div class="skill-label-row"><span class="skill-label">PYTHON</span><span class="skill-xp">670 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:67%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-label-row"><span class="skill-label">GODOT</span><span class="skill-xp">600 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-label-row"><span class="skill-label">UNITY</span><span class="skill-xp">450 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:45%"></div></div>
+    </div>
+        <div class="skill">
+      <div class="skill-label-row"><span class="skill-label">C#</span><span class="skill-xp">550 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:55%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-label-row"><span class="skill-label">GIT / GITHUB</span><span class="skill-xp">780 XP</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div>
     </div>
 
@@ -427,12 +478,16 @@
 
     <div class="slabel" style="margin-top:8px">// LANGUES</div>
     <div class="skill">
-      <span class="skill-label">FRANÇAIS</span>
+      <div class="skill-label-row"><span class="skill-label">FRANÇAIS</span><span class="skill-xp">MAX LVL</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
     </div>
     <div class="skill">
-      <span class="skill-label">ANGLAIS</span>
-      <div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div>
+      <div class="skill-label-row"><span class="skill-label">ANGLAIS</span><span class="skill-xp">500 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-label-row"><span class="skill-label">ALLEMAND</span><span class="skill-xp">200 XP</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
     </div>
 
 
@@ -450,7 +505,7 @@
       <div class="mission-title">ALTERNANCE · CENTRE HOSPITALIER</div>
       <div class="mission-sub">Saint-Quentin · 2023 → 2026</div>
       <div class="mission-bullet">▸ Développement formulaires/requêtes ORBIS (DPI)</div>
-      <div class="mission-bullet">▸ Statistiques Excel/VBA pour le service info</div>
+      <div class="mission-bullet">▸ Statistiques Excel/VBA pour le service numérique</div>
       <div class="mission-bullet">▸ Maintenance et amélioration du site intranet</div>
       <div style="margin-top:3px">
         <span class="tag">ORBIS</span><span class="tag">VBA</span><span class="tag">PHP</span><span class="tag">JS</span><span class="tag">CSS</span>
@@ -578,11 +633,6 @@
 
 <div class="panel">
   <div class="slabel">// CONTACT · CANAL DE COMMUNICATION</div>
-
-  <div class="avail-banner">
-    ▸ &nbsp; RECHERCHE POST GAME DEV &nbsp;·&nbsp; DISPONIBLE SEP 2026
-  </div>
-
   <div class="contact-grid">
     <div>
       <div class="contact-row">
